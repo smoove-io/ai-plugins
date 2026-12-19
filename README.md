@@ -6,10 +6,10 @@ Connect Claude to your smoove account to review campaign results, look up a cont
 
 **Claude** — Open **Plugins** and select **smoove** when it is available in your directory. Under **Connectors**, choose **Connect** and sign in to the smoove account you want to use.
 
-**Claude Code** — Copy the owner and repository name from this GitHub page. Replace `OWNER/REPO` in the first command with that pair.
+**Claude Code** — Add the smoove marketplace, then install the plugin.
 
 ```sh
-claude plugin marketplace add OWNER/REPO
+claude plugin marketplace add smoove-io/ai-plugins
 claude plugin install smoove@smoove
 ```
 

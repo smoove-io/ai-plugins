@@ -8,6 +8,7 @@
     "url": "https://www.smoove.io"
   },
   "homepage": "https://mcp.smoove.io/docs/mcp.html",
+  "repository": "https://github.com/smoove-io/ai-plugins",
   "license": "Apache-2.0",
   "keywords": [
     "smoove",
