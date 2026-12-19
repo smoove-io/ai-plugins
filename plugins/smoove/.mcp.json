@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "smoove": {
+      "type": "http",
+      "url": "https://mcp.smoove.io/mcp"
+    }
+  }
+}

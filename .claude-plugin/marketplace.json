@@ -1,0 +1,15 @@
+{
+  "name": "smoove",
+  "owner": {
+    "name": "smoove",
+    "url": "https://www.smoove.io"
+  },
+  "description": "smoove's plugins for Claude.",
+  "plugins": [
+    {
+      "name": "smoove",
+      "source": "./plugins/smoove",
+      "category": "marketing"
+    }
+  ]
+}

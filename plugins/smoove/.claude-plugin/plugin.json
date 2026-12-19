@@ -1,0 +1,42 @@
+{
+  "name": "smoove",
+  "displayName": "smoove",
+  "version": "1.0.1",
+  "description": "Use smoove for email and SMS marketing. Find contacts, view their history in Hebrew or English, check campaign results, draft messages, publish landing pages and run business journeys.",
+  "author": {
+    "name": "smoove",
+    "url": "https://www.smoove.io"
+  },
+  "homepage": "https://mcp.smoove.io/docs/mcp.html",
+  "license": "Apache-2.0",
+  "keywords": [
+    "smoove",
+    "סמוב",
+    "email marketing",
+    "דיוור אלקטרוני",
+    "newsletter",
+    "ניוזלטר",
+    "sms marketing",
+    "שליחת SMS",
+    "marketing automation",
+    "אוטומציה שיווקית",
+    "landing pages",
+    "דפי נחיתה",
+    "hebrew",
+    "contact lookup",
+    "חיפוש אנשי קשר",
+    "contact timeline",
+    "ציר תקשורת",
+    "communication history",
+    "היסטוריית תקשורת",
+    "campaign reports",
+    "דוחות קמפיינים",
+    "business journeys",
+    "מסע עסקי"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://mcp.smoove.io/docs/mcp.html",
+  "supportUrl": "https://www.smoove.io/contact-us/",
+  "privacyPolicyUrl": "https://www.smoove.io/privacy-policy/",
+  "termsOfServiceUrl": "https://www.smoove.io/terms-of-use/"
+}
