@@ -25,4 +25,4 @@ Use a contact from your own account in place of the example address.
 
 ## License
 
-[Apache License 2.0](LICENSE) · [Copyright notice](NOTICE)
+[Apache License 2.0](LICENSE) · [Copyright and trademark notice](NOTICE)
