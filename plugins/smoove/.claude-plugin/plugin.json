@@ -35,7 +35,7 @@
     "business journeys",
     "מסע עסקי"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://mcp.smoove.io/docs/mcp.html",
   "supportUrl": "https://www.smoove.io/contact-us/",
   "privacyPolicyUrl": "https://www.smoove.io/privacy-policy/",
