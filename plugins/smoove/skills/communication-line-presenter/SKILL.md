@@ -37,11 +37,11 @@ These come from smoove's product requirements; follow all of them.
 - **Newest to oldest.** Keep the order the tool returns. Never re-sort.
 - **One event, one row.** Never merge, group, collapse or count repeated events. Three opens of the same email are
   three rows; a contact added to two lists at the same minute is two rows.
-- **Every row has its own date and time**, from the entry's `timestamp`, formatted `dd.MM.yy HH:mm`
-  (`2026-11-09T02:07:41` → `09.11.26 02:07`). Show it as smoove gives it: it is already smoove's clock (Israel time),
-  so never convert time zones.
-- **The description is complete.** Include the full message text, email subject, link, CRM notes and comments. Never
-  shorten, summarize or add "…". Inside a table cell, escape `|` as `\|` and write line breaks as `<br>`.
+- **Every row has its own date and time**, from the entry's `timestamp`, written as day, month and two-digit year
+  with dots, then hours and minutes (`2026-11-09T02:07:41` → `09.11.26 02:07`). Show it as smoove gives it: it is
+  already smoove's clock (Israel time), so never convert time zones.
+- **The description is complete.** Include the full message text, email subject, clicked page, CRM notes and comments.
+  Never shorten, summarize or add "…". Inside a table cell, escape `|` as `\|` and write line breaks as `<br>`.
 - **List events name the list** (`listName`).
 - **Join events name their source** (`source`, plus `title`, `apiKeyName` and `referenceSource` when present).
 - **Permission updates show the updated permissions** (`allowedChannels`).
@@ -54,9 +54,8 @@ These come from smoove's product requirements; follow all of them.
 
 A one-line title, then the table, then notes only when they apply.
 
-Hebrew:
+Example in Hebrew:
 
-```markdown
 **ציר התקשורות של דנה לוי** · 11.08.26–08.11.26 · 4 אירועים
 
 | תאריך ושעה | קטגוריה | סוג אירוע | תיאור האירוע |
@@ -65,17 +64,14 @@ Hebrew:
 | 19.10.26 11:08 | רשימות | הצטרפות לרשימה | צורף לרשימת "שותפים עם חוזה" דרך API |
 | 19.10.26 11:08 | הרשאות דיוור | עדכון הרשאות | מורשה לקבל: Email, WhatsApp, SMS |
 | 18.10.26 14:30 | CRM | תיעוד | שיחת טלפון (יוצא), תועד על ידי דנה: שיחת טלפון עם הלקוח. הלקוח ביקש לקבל הצעת מחיר |
-```
 
-English:
+Example in English:
 
-```markdown
 **Communication line of Dana Levi** · 11.08.26–08.11.26 · 1 event
 
 | Date & time | Category | Event | Description |
 |---|---|---|---|
 | 08.11.26 02:07 | Email | Open | Opened the email "New things are happening at smoove" |
-```
 
 The title's period is the one the table covers: from `today − (days − 1)` to today, or the named period's own start
 and end dates when it ended earlier. Name the contact by first and last name, falling back to
@@ -98,22 +94,22 @@ Notes, after the table:
 ## Event catalog
 
 Find the entry's `type` and use its category, event type and description. `{field}` is the entry's field;
-a part in `[brackets]` appears only when its fields are present. Quote names and subjects with `"…"`.
+a part in `⟨brackets⟩` appears only when its fields are present. Quote names and subjects with `"…"`.
 
 ### Email
 
 | type | Category | Event (HE / EN) | Description (HE / EN) |
 |---|---|---|---|
-| `CampaignSent` | Email | שליחה / Sent | נשלח המייל "{content}"[ על ידי {administratorName}][ {automation}][ כמשימת המשך מ־CRM] / The email "{content}" was sent[ by {administratorName}][ {automation}][ as a CRM follow-up] |
-| `AutoCampaignSent` | Email | שליחה אוטומטית / Automatic send | נשלח המייל "{content}"[, מייל {sequenceStep} מתוך {sequenceLength} ברצף האוטומטי][ לרשימת "{listName}"][ {automation}] / The email "{content}" was sent[, email {sequenceStep} of {sequenceLength} in the auto-sequence][ for list "{listName}"][ {automation}] |
+| `CampaignSent` | Email | שליחה / Sent | נשלח המייל "{content}"⟨ על ידי {administratorName}⟩⟨ {automation}⟩⟨ כמשימת המשך מ־CRM⟩ / The email "{content}" was sent⟨ by {administratorName}⟩⟨ {automation}⟩⟨ as a CRM follow-up⟩ |
+| `AutoCampaignSent` | Email | שליחה אוטומטית / Automatic send | נשלח המייל "{content}"⟨, מייל {sequenceStep} מתוך {sequenceLength} ברצף האוטומטי⟩⟨ לרשימת "{listName}"⟩⟨ {automation}⟩ / The email "{content}" was sent⟨, email {sequenceStep} of {sequenceLength} in the auto-sequence⟩⟨ for list "{listName}"⟩⟨ {automation}⟩ |
 | `CampaignWatched` | Email | פתיחה / Open | נפתח המייל "{content}" / Opened the email "{content}" |
-| `CampaignClicked` | Email | הקלקה / Click | הקליק על הקישור "{linkTitle}" ({additionalContent}) במייל "{content}" / Clicked the link "{linkTitle}" ({additionalContent}) in the email "{content}" |
-| `CampaignBounced` | Email | החזרה / Bounce | המייל "{content}" חזר[ ({bounceType})] / The email "{content}" bounced[ ({bounceType})] |
+| `CampaignClicked` | Email | הקלקה / Click | הקליק על הקישור "{linkTitle}" ({additionalContent}) במייל "{content}" / Clicked "{linkTitle}" ({additionalContent}) in the email "{content}" |
+| `CampaignBounced` | Email | החזרה / Bounce | המייל "{content}" חזר⟨ ({bounceType})⟩ / The email "{content}" bounced⟨ ({bounceType})⟩ |
 
 `{automation}` appears when the entry has `automationId` or `automationName`: באוטומציה "{automationName}" / by the
 automation "{automationName}", or באוטומציה / by an automation when only the id is there (the id stays out of the
 table, like every id).
-`isTest: true` → it was a test send: say "מייל בדיקה" / "Test email". Without `linkTitle`, show the link alone.
+`isTest: true` → it was a test send: say "מייל בדיקה" / "Test email". Without `linkTitle`, show `additionalContent` alone.
 Bounce types: `HardBounce` החזרה קשה / hard bounce, `SoftBounce` החזרה רכה / soft bounce,
 `IncorrectMailAddress` כתובת מייל שגויה / incorrect email address.
 
@@ -121,10 +117,10 @@ Bounce types: `HardBounce` החזרה קשה / hard bounce, `SoftBounce` החז�
 
 | type | Category | Event (HE / EN) | Description (HE / EN) |
 |---|---|---|---|
-| `MessageSent` | SMS | שליחה / Sent | נשלחה הודעת SMS[ על ידי {administratorName}]: "{content}" / SMS sent[ by {administratorName}]: "{content}" |
-| `AutoMessageSent` | SMS | שליחה אוטומטית / Automatic send | נשלחה הודעת SMS אוטומטית[, הודעה {sequenceStep} מתוך {sequenceLength} ברצף][ לרשימת "{listName}"][ {automation}]: "{content}" / Automatic SMS sent[, message {sequenceStep} of {sequenceLength} in the sequence][ for list "{listName}"][ {automation}]: "{content}" |
+| `MessageSent` | SMS | שליחה / Sent | נשלחה הודעת SMS⟨ על ידי {administratorName}⟩: "{content}" / SMS sent⟨ by {administratorName}⟩: "{content}" |
+| `AutoMessageSent` | SMS | שליחה אוטומטית / Automatic send | נשלחה הודעת SMS אוטומטית⟨, הודעה {sequenceStep} מתוך {sequenceLength} ברצף⟩⟨ לרשימת "{listName}"⟩⟨ {automation}⟩: "{content}" / Automatic SMS sent⟨, message {sequenceStep} of {sequenceLength} in the sequence⟩⟨ for list "{listName}"⟩⟨ {automation}⟩: "{content}" |
 | `MessageReceived` | SMS | קבלה / Delivered | התקבלה ההודעה "{content}" / The SMS "{content}" was received |
-| `SentMessageToVirtualNumber` | SMS | הודעה נכנסת / Incoming message | שלח למספר הווירטואלי {virtualNumber}[ את מילת ההפעלה]: "{content}" / Sent to virtual number {virtualNumber}[ the activation phrase]: "{content}" |
+| `SentMessageToVirtualNumber` | SMS | הודעה נכנסת / Incoming message | שלח למספר הווירטואלי {virtualNumber}⟨ את מילת ההפעלה⟩: "{content}" / Sent to virtual number {virtualNumber}⟨ the activation phrase⟩: "{content}" |
 
 `deliveryStatus: "Failed"` → add "— השליחה נכשלה" / "— delivery failed". `notificationContactId` → the message was an
 automation's notification about another contact: say "התראה מאוטומציה על איש קשר אחר" / "automation notification
@@ -134,8 +130,8 @@ about another contact".
 
 | type | Category | Event (HE / EN) | Description (HE / EN) |
 |---|---|---|---|
-| `WhatsappSentMessage` | WhatsApp | שליחה / Sent | נשלחה ההודעה "{campaignName}"[ (תבנית {templateName})][ על ידי {administratorName}]: "{content}"[ — {deliveryStatus}] / The message "{campaignName}" was sent[ (template {templateName})][ by {administratorName}]: "{content}"[ — {deliveryStatus}] |
-| `WhatsappReadMessage` | WhatsApp | קריאה / Read | נקראה ההודעה "{campaignName}"[ שנשלחה ב־{sentAt}][: "{content}"] / The message "{campaignName}" was read[ (sent {sentAt})][: "{content}"] |
+| `WhatsappSentMessage` | WhatsApp | שליחה / Sent | נשלחה ההודעה "{campaignName}"⟨ (תבנית {templateName})⟩⟨ על ידי {administratorName}⟩: "{content}"⟨ — {deliveryStatus}⟩ / The message "{campaignName}" was sent⟨ (template {templateName})⟩⟨ by {administratorName}⟩: "{content}"⟨ — {deliveryStatus}⟩ |
+| `WhatsappReadMessage` | WhatsApp | קריאה / Read | נקראה ההודעה "{campaignName}"⟨ שנשלחה ב־{sentAt}⟩⟨: "{content}"⟩ / The message "{campaignName}" was read⟨ (sent {sentAt})⟩⟨: "{content}"⟩ |
 
 Delivery statuses: `Submitted` נשלחה / submitted, `Delivered` נמסרה / delivered, `Read` נקראה / read,
 `Failed` נכשלה / failed. Format `sentAt` like the row's date.
@@ -144,25 +140,25 @@ Delivery statuses: `Submitted` נשלחה / submitted, `Delivered` נמסרה / 
 
 | type | Category (HE / EN) | Event (HE / EN) | Description (HE / EN) |
 |---|---|---|---|
-| `ContactList`, `listAction: added` | רשימות / Lists | הצטרפות לרשימה / Added to list | צורף לרשימת "{listName}" {source phrase}[ "{title}"] / Added to the list "{listName}" {source phrase}[ "{title}"] |
-| `ContactList`, `listAction: removed` | רשימות / Lists | הסרה מרשימה / Removed from list | הוסר מרשימת "{listName}" {source phrase}[ "{title}"] / Removed from the list "{listName}" {source phrase}[ "{title}"] |
-| `ContactJoin` | אנשי קשר / Contacts | הצטרפות / Joined | הצטרף {source phrase}[ "{title}"][ באמצעות {apiKeyName}][ (מקור הפניה: {referenceSource})] / Joined {source phrase}[ "{title}"][ through {apiKeyName}][ (reference source: {referenceSource})] |
-| `Subscribed` | by `source`: דפי נחיתה / Landing pages for `LandingPage`, `Popup`, `Embed`, `QR`, `FaceBook`, `Form`; otherwise אנשי קשר / Contacts | הרשמה / Sign-up | נרשם {source phrase}[ "{title}"][ באמצעות {apiKeyName}][ על ידי {administratorName}][ (מקור הפניה: {referenceSource})] / Signed up {source phrase}[ "{title}"][ through {apiKeyName}][ by {administratorName}][ (reference source: {referenceSource})] |
+| `ContactList`, `listAction: added` | רשימות / Lists | הצטרפות לרשימה / Added to list | צורף לרשימת "{listName}" {source phrase}⟨ "{title}"⟩ / Added to the list "{listName}" {source phrase}⟨ "{title}"⟩ |
+| `ContactList`, `listAction: removed` | רשימות / Lists | הסרה מרשימה / Removed from list | הוסר מרשימת "{listName}" {source phrase}⟨ "{title}"⟩ / Removed from the list "{listName}" {source phrase}⟨ "{title}"⟩ |
+| `ContactJoin` | אנשי קשר / Contacts | הצטרפות / Joined | הצטרף {source phrase}⟨ "{title}"⟩⟨ באמצעות {apiKeyName}⟩⟨ (מקור הפניה: {referenceSource})⟩ / Joined {source phrase}⟨ "{title}"⟩⟨ through {apiKeyName}⟩⟨ (reference source: {referenceSource})⟩ |
+| `Subscribed` | by `source`: דפי נחיתה / Landing pages for `LandingPage`, `Popup`, `Embed`, `QR`, `FaceBook`, `Form`; otherwise אנשי קשר / Contacts | הרשמה / Sign-up | נרשם {source phrase}⟨ "{title}"⟩⟨ באמצעות {apiKeyName}⟩⟨ על ידי {administratorName}⟩⟨ (מקור הפניה: {referenceSource})⟩ / Signed up {source phrase}⟨ "{title}"⟩⟨ through {apiKeyName}⟩⟨ by {administratorName}⟩⟨ (reference source: {referenceSource})⟩ |
 | `FormSubmission` | דפי נחיתה / Landing pages | שליחת טופס / Form submitted | שלח את הטופס "{title}" / Submitted the form "{title}" |
-| `SubscriptionUpdate` | אנשי קשר / Contacts | עדכון פרטים / Details updated | הפרטים עודכנו {source phrase}[ על ידי {administratorName}][ "{automationName}"][ ({referenceSource})] / Details were updated {source phrase}[ by {administratorName}][ "{automationName}"][ ({referenceSource})] |
+| `SubscriptionUpdate` | אנשי קשר / Contacts | עדכון פרטים / Details updated | הפרטים עודכנו {source phrase}⟨ על ידי {administratorName}⟩⟨ "{automationName}"⟩⟨ ({referenceSource})⟩ / Details were updated {source phrase}⟨ by {administratorName}⟩⟨ "{automationName}"⟩⟨ ({referenceSource})⟩ |
 | `ContactRecycled` | אנשי קשר / Contacts | מחיקה / Deleted (`isDeleted: true`); שחזור / Restored (`isDeleted: false`) | איש הקשר נמחק / איש הקשר שוחזר — The contact was deleted / The contact was restored |
 | `WatchedPortalPage` | פורטל / Portal | צפייה בדף / Page view | צפה בדף הפורטל "{title}" / Viewed the portal page "{title}" |
 
 When a sign-up's `apiKeyName` is absent but `apiKeySuffix` is present, say "מפתח API שמסתיים ב־{apiKeySuffix}" /
-"the API key ending in {apiKeySuffix}". Add `[ "{automationName}"]` after an automation source when present.
+"the API key ending in {apiKeySuffix}". Add `⟨ "{automationName}"⟩` after an automation source when present.
 
 ### Mailing permissions
 
 | type | Category (HE / EN) | Event (HE / EN) | Description (HE / EN) |
 |---|---|---|---|
-| `SubscriptionChannelUnsubscribe` | הרשאות דיוור / Mailing permissions | עדכון הרשאות / Permissions updated | מורשה לקבל: {allowedChannels joined with ", "}; an empty list → אינו מורשה לקבל דיוור באף ערוץ / Allowed to receive: {allowedChannels}; an empty list → Not allowed to receive any channel. Then[ (עודכן דרך {content}[ על ידי {additionalContent}])] / [ (updated via {content}[ by {additionalContent}])] |
-| `Unsubscribed` | הרשאות דיוור / Mailing permissions | הסרה מדיוור / Unsubscribed | הוסר מדיוור[. סיבה: {unsubscribeReason}][. הערות: "{additionalContent}"][ דרך המספר הווירטואלי {virtualNumber}][ "{title}"] / Unsubscribed[. Reason: {unsubscribeReason}][. Comments: "{additionalContent}"][ through virtual number {virtualNumber}][ "{title}"] |
-| `Resubscribed` | הרשאות דיוור / Mailing permissions | חזרה לדיוור / Resubscribed | חזר לקבל דיוור {source phrase}[ דרך המספר הווירטואלי {virtualNumber}] / Resubscribed {source phrase}[ through virtual number {virtualNumber}] |
+| `SubscriptionChannelUnsubscribe` | הרשאות דיוור / Mailing permissions | עדכון הרשאות / Permissions updated | מורשה לקבל: {allowedChannels joined with ", "}; an empty list → אינו מורשה לקבל דיוור באף ערוץ / Allowed to receive: {allowedChannels}; an empty list → Not allowed to receive any channel. Then⟨ (עודכן דרך {content}⟨ על ידי {additionalContent}⟩)⟩ / ⟨ (updated via {content}⟨ by {additionalContent}⟩)⟩ |
+| `Unsubscribed` | הרשאות דיוור / Mailing permissions | הסרה מדיוור / Unsubscribed | הוסר מדיוור⟨. סיבה: {unsubscribeReason}⟩⟨. הערות: "{additionalContent}"⟩⟨ דרך המספר הווירטואלי {virtualNumber}⟩⟨ "{title}"⟩ / Unsubscribed⟨. Reason: {unsubscribeReason}⟩⟨. Comments: "{additionalContent}"⟩⟨ through virtual number {virtualNumber}⟩⟨ "{title}"⟩ |
+| `Resubscribed` | הרשאות דיוור / Mailing permissions | חזרה לדיוור / Resubscribed | חזר לקבל דיוור {source phrase}⟨ דרך המספר הווירטואלי {virtualNumber}⟩ / Resubscribed {source phrase}⟨ through virtual number {virtualNumber}⟩ |
 
 Unsubscribe reasons: `DirectRemoval` הסרה ישירה / direct removal, `DontRememberSigningUp` לא זוכר שנרשם / doesn't
 remember signing up, `InformationNotRelevant` המידע לא רלוונטי / information not relevant, `TooManyEmails` יותר מדי
@@ -175,14 +171,14 @@ by SMS, `Whatsapp` בוואטסאפ / by WhatsApp. Show any other reason as smoo
 
 | type | Category | Event (HE / EN) | Description (HE / EN) |
 |---|---|---|---|
-| `CrmCallIncoming` | CRM | תיעוד / Note | {callType} (נכנס), תועד על ידי {crmCreator}[ (מטפל: {crmHandler})]: {content} / Incoming {callType}, logged by {crmCreator}[ (handled by {crmHandler})]: {content} |
-| `CrmCallOutcoming` | CRM | תיעוד / Note | {callType} (יוצא), תועד על ידי {crmCreator}[ (מטפל: {crmHandler})]: {content} / Outgoing {callType}, logged by {crmCreator}[ (handled by {crmHandler})]: {content} |
-| `Followup` | CRM | תזכורת / Reminder | תזכורת {reminderType}[ ל־{crmHandler}][ בעקבות השיחה מ־{crmCallDate}]: {content} / {reminderType} reminder[ for {crmHandler}][ after the call of {crmCallDate}]: {content} |
+| `CrmCallIncoming` | CRM | תיעוד / Note | {callType} (נכנס), תועד על ידי {crmCreator}⟨ (מטפל: {crmHandler})⟩: {content} / Incoming {callType}, logged by {crmCreator}⟨ (handled by {crmHandler})⟩: {content} |
+| `CrmCallOutcoming` | CRM | תיעוד / Note | {callType} (יוצא), תועד על ידי {crmCreator}⟨ (מטפל: {crmHandler})⟩: {content} / Outgoing {callType}, logged by {crmCreator}⟨ (handled by {crmHandler})⟩: {content} |
+| `Followup` | CRM | תזכורת / Reminder | תזכורת {reminderType}⟨ ל־{crmHandler}⟩⟨ בעקבות השיחה מ־{crmCallDate}⟩: {content} / {reminderType} reminder⟨ for {crmHandler}⟩⟨ after the call of {crmCallDate}⟩: {content} |
 | `FollowupLate` | CRM | תזכורת באיחור / Overdue reminder | as `Followup` |
 | `FollowupDone` | CRM | תזכורת שבוצעה / Completed reminder | as `Followup` |
 
 `creationSource: Automation` → "תועד באוטומציה "{automationName}"" / "logged by automation "{automationName}"" in
-place of the creator. `creationSource: API` → "תועד דרך API[ {apiKeyName}]" / "logged through the API[ {apiKeyName}]".
+place of the creator. `creationSource: API` → "תועד דרך API⟨ {apiKeyName}⟩" / "logged through the API⟨ {apiKeyName}⟩".
 No `content` → "ללא הערות" / "no notes".
 Call and reminder types: `Phone` שיחת טלפון / phone call, `Email` מייל / email, `Meeting` פגישה / meeting,
 `Comment` הערה / comment, `SMS` SMS, `Website` אתר / website, `PostMail` דואר / post, `Other` אחר / other;
@@ -209,8 +205,8 @@ Use for `source` in join, list, sign-up and update descriptions. Omit for `Unkno
 | `Portal` | בפורטל | in the portal |
 | `SMS` | בהודעת SMS | by SMS |
 | `Whatsapp` | בוואטסאפ | by WhatsApp |
-| `SmartLinkListEmail`, `SmartLinkDataEmail` | בקישור חכם במייל | through a smart link in an email |
-| `SmartLinkListLeadPage`, `SmartLinkDataLeadPage` | בקישור חכם בדף | through a smart link on a page |
+| `SmartLinkListEmail`, `SmartLinkDataEmail` | בקישור חכם במייל | through a SmartLink in an email |
+| `SmartLinkListLeadPage`, `SmartLinkDataLeadPage` | בקישור חכם בדף | through a SmartLink on a page |
 | `AutoCorrectEmail` | בתיקון כתובת מייל אוטומטי | by an automatic email address fix |
 | `Google` | מגוגל | from Google |
 | `SendToFriend` | בשליחה לחבר | through send-to-a-friend |

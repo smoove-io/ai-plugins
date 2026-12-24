@@ -45,7 +45,7 @@ The smoove MCP server records technical logs and keeps no separate copy of your 
 
 To disconnect, open **Connectors** in Claude, select smoove and choose **Disconnect**. Reconnect to switch accounts. If an action needs another permission, review the request and approve it only if you want to grant that access. Contact your administrator if the permission is unavailable.
 
-[Contact support](https://www.smoove.io/contact-us/) · [Help center](https://skb.smoove.io/) · [Connector documentation](https://mcp.smoove.io/docs/mcp.html) · [Privacy](https://www.smoove.io/privacy-policy/) · [Terms](https://www.smoove.io/terms-of-use/) · [License](LICENSE)
+[Contact support](https://www.smoove.io/contact-us/) · [Help center](https://skb.smoove.io/) · [Connector documentation](https://mcp.smoove.io/docs/mcp.html) · [Privacy](https://www.smoove.io/privacy-policy/) · [Terms](https://www.smoove.io/terms-of-use/)
 
 ## smoove בעברית
 
