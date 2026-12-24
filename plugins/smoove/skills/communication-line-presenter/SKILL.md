@@ -131,8 +131,9 @@ about another contact".
 | type | Category | Event (HE / EN) | Description (HE / EN) |
 |---|---|---|---|
 | `WhatsappSentMessage` | WhatsApp | שליחה / Sent | נשלחה ההודעה "{campaignName}"⟨ (תבנית {templateName})⟩⟨ על ידי {administratorName}⟩: "{content}"⟨ — {deliveryStatus}⟩ / The message "{campaignName}" was sent⟨ (template {templateName})⟩⟨ by {administratorName}⟩: "{content}"⟨ — {deliveryStatus}⟩ |
-| `WhatsappReadMessage` | WhatsApp | קריאה / Read | נקראה ההודעה "{campaignName}"⟨ שנשלחה ב־{sentAt}⟩⟨: "{content}"⟩ / The message "{campaignName}" was read⟨ (sent {sentAt})⟩⟨: "{content}"⟩ |
+| `WhatsappRead*` | WhatsApp | קריאה / Read | נקראה ההודעה "{campaignName}"⟨ שנשלחה ב־{sentAt}⟩⟨: "{content}"⟩ / The message "{campaignName}" was read⟨ (sent {sentAt})⟩⟨: "{content}"⟩ |
 
+`WhatsappRead*` is the read event: its type is `WhatsappRead` followed by `Message`.
 Delivery statuses: `Submitted` נשלחה / submitted, `Delivered` נמסרה / delivered, `Read` נקראה / read,
 `Failed` נכשלה / failed. Format `sentAt` like the row's date.
 
