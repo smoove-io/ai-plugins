@@ -3,7 +3,6 @@
 ## 1.0.1
 
 - New description of what smoove helps you achieve, in English and Hebrew.
-- The icon now shows the full smoove logo.
 
 ## 1.0.0
 
