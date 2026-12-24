@@ -1,6 +1,6 @@
 # smoove for Claude
 
-Connect Claude to your smoove account to review campaign results, look up a contact’s history, and prepare email and SMS campaigns. The [plugin guide](plugins/smoove/README.md) includes examples in English and Hebrew, permission details, and the actions that publish or send immediately.
+More business growth, less marketing effort. Tell Claude what you want to achieve, and smoove, your digital growth partner, helps you get there, even without marketing expertise. The [plugin guide](plugins/smoove/README.md) includes examples in English and Hebrew, permission details, and the actions that publish or send immediately.
 
 ## Connect your account
 

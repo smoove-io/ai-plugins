@@ -1,6 +1,8 @@
 # smoove for Claude
 
-Check how an email performed, find the last message a contact received, or save an SMS draft in smoove. Claude can also work with landing pages, lists, custom fields, your business profile and business journeys. You choose the account and the permissions when you connect.
+More business growth, less marketing effort. Tell Claude what you want to achieve, and smoove, your digital growth partner, helps you get there, even without marketing expertise. See what works, understand your customers, and grow your business with emails, SMS, landing pages, automations and business journeys, all in one conversation.
+
+Automations are created and activated as part of a business journey. Claude can also work with your lists, custom fields and business profile. You choose the account and the permissions when you connect, and you stay in control of what is sent and published.
 
 ## Connect your account
 
@@ -47,7 +49,9 @@ To disconnect, open **Connectors** in Claude, select smoove and choose **Disconn
 
 ## smoove בעברית
 
-אפשר לבדוק איך הצליח דיוור, לראות איזו הודעה קיבל איש קשר או לשמור טיוטת SMS בחשבון שלכם. בהתאם להרשאות, אפשר גם לעבוד עם דפי נחיתה, רשימות, שדות מותאמים אישית, הפרופיל העסקי ומסעות עסקיים.
+יותר צמיחה עסקית, פחות מאמץ שיווקי. מספרים ל־Claude מה רוצים להשיג, ו־smoove, השותפה הדיגיטלית לצמיחה עסקית, עוזרת להגיע לשם, גם בלי ידע בשיווק. אפשר לראות מה עובד, להכיר טוב יותר את הלקוחות ולהצמיח את העסק עם מיילים, הודעות SMS, דפי נחיתה, אוטומציות ומסעות עסקיים, הכל בשיחה אחת.
+
+האוטומציות נוצרות ומופעלות כחלק ממסע עסקי. אפשר לעבוד גם עם רשימות, שדות מותאמים אישית והפרופיל העסקי. את החשבון ואת ההרשאות בוחרים בחיבור, והשליטה במה שנשלח ומתפרסם נשארת אצלכם.
 
 ### חיבור החשבון
 
