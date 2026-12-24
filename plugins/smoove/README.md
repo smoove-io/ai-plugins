@@ -4,7 +4,7 @@ Check how an email performed, find the last message a contact received, or save 
 
 ## Connect your account
 
-In Claude, open **Plugins → smoove → Connectors** and choose **Connect**. In Claude Code, once the smoove marketplace is available, run `/plugin install smoove@smoove`. Start a new session and use `/mcp`.
+In Claude, open **Plugins → smoove → Connectors** and choose **Connect**. In Claude Code, open the list of MCP servers and select **smoove**.
 
 Sign in as a smoove administrator in your browser. Choose one account and review the requested permissions. Keep passwords and verification codes out of chat.
 
@@ -37,11 +37,11 @@ If the table is partial, request an **earlier date range**. For example, if you 
 
 ## Data and support
 
-This package contains connection settings and instructions. It runs no local scripts and has no storage of its own. Claude sends authorized requests to smoove and receives results, which can include contact details, message content and CRM notes. Check for personal information before sharing a conversation.
+The plugin connects Claude to smoove and guides how it presents contact history. It runs no code on your computer and has no storage of its own. Claude sends authorized requests to smoove and receives results, which can include contact details, message content and CRM notes. Check for personal information before sharing a conversation.
 
 The smoove MCP server records technical logs and keeps no separate copy of your account data. When you use AI to generate or edit an email or landing page, smoove’s AI service receives your prompt and content retrieved from website addresses you provide.
 
-To disconnect, open Claude’s connector settings, select smoove and choose **Disconnect**. Reconnect to switch accounts. If an action needs another permission, review the request and approve it only if you want to grant that access. Contact your administrator if the permission is unavailable.
+To disconnect, open **Connectors** in Claude, select smoove and choose **Disconnect**. Reconnect to switch accounts. If an action needs another permission, review the request and approve it only if you want to grant that access. Contact your administrator if the permission is unavailable.
 
 [Contact support](https://www.smoove.io/contact-us/) · [Help center](https://skb.smoove.io/) · [Connector documentation](https://mcp.smoove.io/docs/mcp.html) · [Privacy](https://www.smoove.io/privacy-policy/) · [Terms](https://www.smoove.io/terms-of-use/) · [License](LICENSE)
 
@@ -51,7 +51,7 @@ To disconnect, open Claude’s connector settings, select smoove and choose **Di
 
 ### חיבור החשבון
 
-ב־Claude פותחים את **Plugins**, בוחרים ב־**smoove** ובלשונית **Connectors** לוחצים על **Connect**. ב־Claude Code מתקינים דרך המרקטפלייס של smoove עם `/plugin install smoove@smoove`, ואז פותחים שיחה חדשה ומקלידים `/mcp`. נכנסים בדפדפן כמנהלי חשבון ב־smoove, בוחרים חשבון אחד ובודקים את ההרשאות המבוקשות. אין להקליד סיסמאות או קודי אימות בצ׳אט.
+ב־Claude פותחים את **Plugins**, בוחרים ב־**smoove** ובלשונית **Connectors** לוחצים על **Connect**. ב־Claude Code פותחים את רשימת שרתי ה־MCP ובוחרים ב־**smoove**. לאחר מכן נכנסים בדפדפן כמנהלי חשבון ב־smoove, בוחרים חשבון אחד ובודקים את ההרשאות המבוקשות. אין להקליד סיסמאות או קודי אימות בצ׳אט.
 
 הפעולות בחשבון זמינות בתוכנית בתשלום. בתוכנית החינמית אפשר לבדוק את החיבור ואת זהות המשתמש בלבד. בארגונים ייתכן שיידרש אישור מנהל.
 

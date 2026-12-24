@@ -2,18 +2,9 @@
 
 Connect Claude to your smoove account to review campaign results, look up a contact’s history, and prepare email and SMS campaigns. The [plugin guide](plugins/smoove/README.md) includes examples in English and Hebrew, permission details, and the actions that publish or send immediately.
 
-## Install
+## Connect your account
 
-**Claude** — Open **Plugins** and select **smoove** when it is available in your directory. Under **Connectors**, choose **Connect** and sign in to the smoove account you want to use.
-
-**Claude Code** — Add the smoove marketplace, then install the plugin.
-
-```sh
-claude plugin marketplace add smoove-io/ai-plugins
-claude plugin install smoove@smoove
-```
-
-Start a new session and use `/mcp` to sign in. Account operations require a paid smoove plan.
+In Claude, open **Plugins → smoove → Connectors**, choose **Connect** and sign in to the smoove account you want to use. In Claude Code, open the list of MCP servers, select **smoove** and sign in. Account operations require a paid smoove plan.
 
 ## Included skills
 
